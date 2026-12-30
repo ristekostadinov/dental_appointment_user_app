@@ -1,17 +1,21 @@
 import { TestBed } from '@angular/core/testing';
-import { CanActivateFn } from '@angular/router';
+import { ActivatedRouteSnapshot, RouterStateSnapshot, UrlTree } from '@angular/router';
 
-import { authGuard } from './auth.guard';
+import { AuthGuard } from './auth.guard';
 
-describe('authGuard', () => {
-  const executeGuard: CanActivateFn = (...guardParameters) => 
-      TestBed.runInInjectionContext(() => authGuard(...guardParameters));
+describe('AuthGuard', () => {
+  const open = () =>
+    TestBed.inject(AuthGuard).canActivate({} as ActivatedRouteSnapshot, { url: '/profile' } as RouterStateSnapshot);
 
-  beforeEach(() => {
-    TestBed.configureTestingModule({});
+  afterEach(() => localStorage.removeItem('authenticatedPatient'));
+
+  it('lets a signed-in patient through', () => {
+    localStorage.setItem('authenticatedPatient', JSON.stringify({ token: 'abc' }));
+    expect(open()).toBe(true);
   });
 
-  it('should be created', () => {
-    expect(executeGuard).toBeTruthy();
+  it('sends everyone else to the login page', () => {
+    localStorage.removeItem('authenticatedPatient');
+    expect((open() as UrlTree).toString()).toContain('/login');
   });
 });

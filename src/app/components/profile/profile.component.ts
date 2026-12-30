@@ -1,7 +1,6 @@
 import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { AppointmentService } from '../../services/appointment.service';
-import { AuthService } from '../../services/auth.service';
-import { AppointmentBookedByPatient } from '../../domains/Appointment';
+import { OwnAppointment } from '../../domains/Appointment';
 import { DatePipe } from '@angular/common';
 import { ModalComponent } from "../shared/modal/modal.component";
 
@@ -13,37 +12,45 @@ import { ModalComponent } from "../shared/modal/modal.component";
     styleUrl: './profile.component.css'
 })
 export class ProfileComponent implements OnInit{
-  bookedAppointments!: AppointmentBookedByPatient[];
-  email = '';
+  appointments: OwnAppointment[] = [];
 
   showSuccessfulModal: boolean = false;
+  showErrorModal: boolean = false;
+  errorMessage = '';
 
-  constructor(
-    private authService: AuthService,
-    private appointmentService: AppointmentService
-  ){
-
-  }
+  constructor(private appointmentService: AppointmentService) {}
 
   ngOnInit(): void {
-     this.authService.currentUser.subscribe((user) => {
-      this.email = user ? user.email : '';
-    });
-    
     this.loadAppointments();
   }
 
   loadAppointments(){
-    this.appointmentService.fetchPatientBookedAppointments(this.email).subscribe(response => {
-      this.bookedAppointments = response;
+    this.appointmentService.fetchOwnAppointments().subscribe({
+      next: (appointments) => (this.appointments = appointments),
+      error: () => this.showError($localize`Your appointments could not be loaded. Please log in again.`),
     });
   }
 
   cancelAppointment(id: number){
-    this.appointmentService.cancelAppointment(id).subscribe(()=> {
-      this.showSuccessfulModal = true;
-      this.loadAppointments();
+    this.appointmentService.cancelAppointment(id).subscribe({
+      next: () => {
+        this.showSuccessfulModal = true;
+        this.loadAppointments();
+      },
+      error: () => {
+        // The limit may have passed while the page was open
+        this.showError($localize`This appointment can't be cancelled online anymore. Please call the clinic.`);
+        this.loadAppointments();
+      },
     });
   }
 
+  isUpcoming(appointment: OwnAppointment): boolean {
+    return new Date(appointment.fromDateTime) > new Date();
+  }
+
+  private showError(message: string) {
+    this.errorMessage = message;
+    this.showErrorModal = true;
+  }
 }
