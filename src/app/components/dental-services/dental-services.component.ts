@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DentalService } from '../../domains/DentalService';
 import { DentalServiceManager } from '../../services/dental-service.service';
 import { Router } from '@angular/router';
@@ -6,11 +6,11 @@ import { ErrorComponent } from '../shared/error/error.component';
 import { CardComponent } from '../shared/card/card.component';
 
 @Component({
-  selector: 'app-dental-services',
-  standalone: true,
-  imports: [ErrorComponent, CardComponent],
-  templateUrl: './dental-services.component.html',
-  styleUrl: './dental-services.component.css'
+    selector: 'app-dental-services',
+    imports: [ErrorComponent, CardComponent],
+    templateUrl: './dental-services.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './dental-services.component.css'
 })
 export class DentalServicesComponent implements OnInit {
   @Input() category!: string;

@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { DentalService } from '../../domains/DentalService';
 import { DentalServiceManager } from '../../services/dental-service.service';
 import { Provider } from '../../domains/Provider';
@@ -7,11 +7,11 @@ import { ActivatedRoute, Router } from '@angular/router';
 import { switchMap } from 'rxjs';
 
 @Component({
-  selector: 'app-providers',
-  standalone: true,
-  imports: [],
-  templateUrl: './providers.component.html',
-  styleUrl: './providers.component.css',
+    selector: 'app-providers',
+    imports: [],
+    templateUrl: './providers.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './providers.component.css'
 })
 export class ProvidersComponent implements OnInit {
   @Input() category!: string;

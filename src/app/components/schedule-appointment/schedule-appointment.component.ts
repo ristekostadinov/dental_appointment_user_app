@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ChangeDetectionStrategy } from '@angular/core';
 
 import { AppointmentService } from '../../services/appointment.service';
 import { ProviderService } from '../../services/provider.service';
@@ -10,11 +10,11 @@ import { AppointmentDTO, AppointmentRequest } from '../../domains/Appointment';
 import { AuthService } from '../../services/auth.service';
 
 @Component({
-  selector: 'app-schedule-appointment',
-  standalone: true,
-  imports: [ModalComponent],
-  templateUrl: './schedule-appointment.component.html',
-  styleUrl: './schedule-appointment.component.css',
+    selector: 'app-schedule-appointment',
+    imports: [ModalComponent],
+    templateUrl: './schedule-appointment.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './schedule-appointment.component.css'
 })
 export class ScheduleAppointmentComponent implements OnInit {
   @Input() location!: string;

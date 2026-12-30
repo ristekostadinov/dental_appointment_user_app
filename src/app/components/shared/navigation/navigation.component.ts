@@ -1,15 +1,15 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../../services/auth.service';
 import { UserIconComponent } from "../user-icon/user-icon.component";
 
 
 @Component({
-  selector: 'app-navigation',
-  standalone: true,
-  imports: [RouterLink, UserIconComponent, UserIconComponent],
-  templateUrl: './navigation.component.html',
-  styleUrl: './navigation.component.css',
+    selector: 'app-navigation',
+    imports: [RouterLink, UserIconComponent, UserIconComponent],
+    templateUrl: './navigation.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './navigation.component.css'
 })
 export class NavigationComponent implements OnInit {
   currentUser = null;

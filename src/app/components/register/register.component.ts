@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 import {
@@ -14,11 +14,11 @@ import { IRegisterForm } from '../../domains/Forms';
 import { SignUpRequest } from '../../domains/Patient';
 
 @Component({
-  selector: 'app-register',
-  standalone: true,
-  imports: [FormsModule, ReactiveFormsModule, ModalComponent],
-  templateUrl: './register.component.html',
-  styleUrl: './register.component.css',
+    selector: 'app-register',
+    imports: [FormsModule, ReactiveFormsModule, ModalComponent],
+    templateUrl: './register.component.html',
+    changeDetection: ChangeDetectionStrategy.Eager,
+    styleUrl: './register.component.css'
 })
 export class RegisterComponent implements OnInit {
   registerForm!: FormGroup;
