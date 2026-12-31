@@ -42,8 +42,6 @@ export class LoginComponent implements OnInit {
       password: this.password?.value,
     };
 
-    console.log(fomrData);
-
     this.authService.login(fomrData).subscribe({
       next: () => {
         this.router.navigate(['/']);
