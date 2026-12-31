@@ -1,65 +1,47 @@
-<!-- ...existing code... -->
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12">
-  <div class="w-full max-w-md bg-white rounded-lg shadow-md p-8">
-    <h2 class="text-2xl font-semibold text-center text-blue-700 mb-6" i18n>
-      Login to your account
-    </h2>
-
-    <form [formGroup]="loginForm" class="space-y-4">
-      <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-1" i18n>Email</label>
-        <input
-          id="email"
-          formControlName="email"
-          type="email"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
-        @if(email?.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Email is required.</p>
-        } @else if(email?.hasError('email')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Please enter a valid email.</p>
-        }
-      </div>
-
-
-      <div>
-        <label
-          for="password"
-          class="block text-sm font-medium text-gray-700 mb-1"
-          i18n>Password</label>
-        <input
-          id="password"
-          formControlName="password"
-          type="password"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
-        @if(password?.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Password is required.</p>
-        } @else if(password?.hasError('minlength')) {
-        <p class="text-xs text-red-500 mt-1" i18n>
-          Password must be at least 8 characters long.
-        </p>
-        }
-      </div>
-
-      <button
-        type="submit"
-        [disabled]="loginForm.invalid"
-        class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition disabled:opacity-50"
-        (click)="signIn()"
-        i18n
-      >
-        Log In
-      </button>
-
-    </form>
-  </div>
+<div class="mx-auto max-w-[560px]">
+  <h1 class="page-title" i18n>
+    Login to your account
+  </h1>
+  <form [formGroup]="loginForm" class="panel mt-6 space-y-5">
+    <div>
+      <label for="email" class="field-label" i18n>Email</label>
+      <input id="email" formControlName="email" type="email" class="field" />
+      @if(email?.touched) {
+      @if(email?.hasError('required')) {
+      <p class="field-error" i18n>Email is required.</p>
+      } @else if(email?.hasError('email')) {
+      <p class="field-error" i18n>Please enter a valid email.</p>
+      }
+      }
+    </div>
+    <div>
+      <label for="password" class="field-label" i18n>Password</label>
+      <input id="password" formControlName="password" type="password" class="field" />
+      @if(password?.touched) {
+      @if(password?.hasError('required')) {
+      <p class="field-error" i18n>Password is required.</p>
+      } @else if(password?.hasError('minlength')) {
+      <p class="field-error" i18n>
+        Password must be at least 8 characters long.
+      </p>
+      }
+      }
+    </div>
+    <button
+      type="submit"
+      [disabled]="loginForm.invalid"
+      class="btn-primary w-full"
+      (click)="signIn()"
+      i18n
+    >
+      Log In
+    </button>
+  </form>
 </div>
-<!-- ...existing code... -->
 
 <app-modal
   [visible]="showErrorModal"
-  title="$localize`Sign In Failed`" i18n-title
-  message="$localize`Invalid email or password. Please try again.`" i18n-message
+  title="Sign In Failed" i18n-title
+  message="Invalid email or password. Please try again." i18n-message
   (closed)="showErrorModal = false">
 </app-modal>

@@ -1,20 +1,20 @@
 @if(visible){
 <div
   @fade
-  class="fixed inset-0 flex items-center justify-center bg-black/50 z-50"
+  class="fixed inset-0 z-50 flex items-center justify-center bg-navy/60 p-5"
   (click)="close()"
 >
   <div
     @scale
-    class="bg-white rounded-2xl shadow-xl w-80 p-6 text-center"
+    role="dialog"
+    aria-modal="true"
+    [attr.aria-label]="title"
+    class="w-full max-w-sm rounded-panel bg-white p-7 text-center text-navy"
     (click)="$event.stopPropagation()"
   >
-    <h2 class="text-lg font-semibold text-gray-800 mb-3">{{ title }}</h2>
-    <p class="text-gray-600 mb-6">{{ message }}</p>
-    <button
-      (click)="close()"
-      class="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition"
-    >
+    <h2 class="text-xl font-semibold leading-snug">{{ title }}</h2>
+    <p class="mt-2 text-muted">{{ message }}</p>
+    <button type="button" (click)="close()" class="btn-primary mt-6 w-full">
       {{ confirmText }}
     </button>
   </div>
