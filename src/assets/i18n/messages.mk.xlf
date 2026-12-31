@@ -174,22 +174,6 @@
           <context context-type="linenumber">52,53</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="6570395580252827586" datatype="html">
-        <source>$localize`Sign In Failed`</source>
-        <target>Најавата е не успешна`</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/login/login.component.html</context>
-          <context context-type="linenumber">62,63</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="1583309263987210908" datatype="html">
-        <source>$localize`Invalid email or password. Please try again.`</source>
-        <target>Невалидна е-пошта или лозинка. Ве молиме обидете се повторно.`</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/login/login.component.html</context>
-          <context context-type="linenumber">63</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="9216003947959062218" datatype="html">
         <source>Your Appointments</source>
         <target>Закажани термини</target>
@@ -836,6 +820,30 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/shared/macedonia-map/macedonia-map.component.html</context>
           <context context-type="linenumber">91,92</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3973931101896534797" datatype="html">
+        <source>Date</source>
+        <target>Датум</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/schedule-appointment/schedule-appointment.component.html</context>
+          <context context-type="linenumber">36</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4161944338141904819" datatype="html">
+        <source>Sign In Failed</source>
+        <target>Најавата е не успешна</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/login/login.component.html</context>
+          <context context-type="linenumber">44</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="6024273055384648719" datatype="html">
+        <source>Invalid email or password. Please try again.</source>
+        <target>Невалидна е-пошта или лозинка. Ве молиме обидете се повторно.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/login/login.component.html</context>
+          <context context-type="linenumber">45</context>
         </context-group>
       </trans-unit>
     </body>

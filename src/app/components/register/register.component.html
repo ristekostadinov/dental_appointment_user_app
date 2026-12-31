@@ -1,126 +1,82 @@
-<!-- ...existing code... -->
-<div class="min-h-screen flex items-center justify-center bg-gray-50 py-12">
-  <div class="w-full max-w-md bg-white rounded-lg shadow-md p-8">
-    <h2 class="text-2xl font-semibold text-center text-blue-700 mb-6" i18n>
-      Create an account
-    </h2>
-
-    <form [formGroup]="registerForm" class="space-y-4">
+<div class="mx-auto max-w-[560px]">
+  <h1 class="page-title" i18n>
+    Create an account
+  </h1>
+  <form [formGroup]="registerForm" class="panel mt-6 space-y-5">
+    <div class="grid gap-5 sm:grid-cols-2">
       <div>
-        <label
-          for="firstName"
-          class="block text-sm font-medium text-gray-700 mb-1"
-          i18n>First Name</label>
-        <input
-          id="firstName"
-          formControlName="firstName"
-          type="text"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
+        <label for="firstName" class="field-label" i18n>First Name</label>
+        <input id="firstName" formControlName="firstName" type="text" class="field" />
+        @if(firstName.touched) {
         @if(firstName.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>First Name is required.</p>
+        <p class="field-error" i18n>First Name is required.</p>
+        }
         }
       </div>
-
       <div>
-        <label
-          for="lastName"
-          class="block text-sm font-medium text-gray-700 mb-1"
-          i18n>Last Name</label>
-        <input
-          id="lastName"
-          formControlName="lastName"
-          type="text"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
+        <label for="lastName" class="field-label" i18n>Last Name</label>
+        <input id="lastName" formControlName="lastName" type="text" class="field" />
+        @if(lastName.touched) {
         @if(lastName.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Last Name is required.</p>
+        <p class="field-error" i18n>Last Name is required.</p>
+        }
         }
       </div>
-
-      <div>
-        <label for="email" class="block text-sm font-medium text-gray-700 mb-1" i18n>Email</label>
-        <input
-          id="email"
-          formControlName="email"
-          type="email"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
-        @if(email.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Email is required.</p>
-        } @else if(email.hasError('email')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Please enter a valid email.</p>
-        }
-      </div>
-
-      <div>
-        <label
-          for="phoneNumber"
-          class="block text-sm font-medium text-gray-700 mb-1"
-          i18n>Phone Number</label>
-        <input
-          id="phoneNumber"
-          formControlName="phoneNumber"
-          type="text"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
-        @if(phoneNumber.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Phone Number is required.</p>
-        }
-        @if(phoneNumber.hasError('pattern')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Please enter a valid phone number.</p>
-        }
-      </div>
-
-      <div>
-        <label
-          for="insurance"
-          class="block text-sm font-medium text-gray-700 mb-1"
-          i18n>Insurance</label>
-        <select
-          id="insurance"
-          formControlName="insurance"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-blue-200"
-        >
-          <option value="" disabled></option>
-          <option value="true" i18n>True</option>
-          <option value="false" i18n>False</option>
-        </select>
-      </div>
-
-      <div>
-        <label
-          for="password"
-          class="block text-sm font-medium text-gray-700 mb-1"
-          i18n>Password</label>
-        <input
-          id="password"
-          formControlName="password"
-          type="password"
-          class="w-full border border-gray-200 rounded-md px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-200"
-        />
-        @if(password.hasError('required')) {
-        <p class="text-xs text-red-500 mt-1" i18n>Password is required.</p>
-        } @else if(password.hasError('minlength')) {
-        <p class="text-xs text-red-500 mt-1" i18n>
-          Password must be at least 8 characters long.
-        </p>
-        }
-      </div>
-
-      <button
-        type="submit"
-        [disabled]="registerForm.invalid"
-        class="w-full flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition disabled:opacity-50"
-        (click)="createAccount()"
-        i18n
-      >
-        Register
-      </button>
-    </form>
-  </div>
+    </div>
+    <div>
+      <label for="email" class="field-label" i18n>Email</label>
+      <input id="email" formControlName="email" type="email" class="field" />
+      @if(email.touched) {
+      @if(email.hasError('required')) {
+      <p class="field-error" i18n>Email is required.</p>
+      } @else if(email.hasError('email')) {
+      <p class="field-error" i18n>Please enter a valid email.</p>
+      }
+      }
+    </div>
+    <div>
+      <label for="phoneNumber" class="field-label" i18n>Phone Number</label>
+      <input id="phoneNumber" formControlName="phoneNumber" type="text" class="field" />
+      @if(phoneNumber.touched) {
+      @if(phoneNumber.hasError('required')) {
+      <p class="field-error" i18n>Phone Number is required.</p>
+      } @else if(phoneNumber.hasError('pattern')) {
+      <p class="field-error" i18n>Please enter a valid phone number.</p>
+      }
+      }
+    </div>
+    <div>
+      <label for="insurance" class="field-label" i18n>Insurance</label>
+      <select id="insurance" formControlName="insurance" class="field">
+        <option value="" disabled></option>
+        <option value="true" i18n>True</option>
+        <option value="false" i18n>False</option>
+      </select>
+    </div>
+    <div>
+      <label for="password" class="field-label" i18n>Password</label>
+      <input id="password" formControlName="password" type="password" class="field" />
+      @if(password.touched) {
+      @if(password.hasError('required')) {
+      <p class="field-error" i18n>Password is required.</p>
+      } @else if(password.hasError('minlength')) {
+      <p class="field-error" i18n>
+        Password must be at least 8 characters long.
+      </p>
+      }
+      }
+    </div>
+    <button
+      type="submit"
+      [disabled]="registerForm.invalid"
+      class="btn-primary w-full"
+      (click)="createAccount()"
+      i18n
+    >
+      Register
+    </button>
+  </form>
 </div>
-<!-- ...existing code... -->
 
 <app-modal
   [visible]="showErrorModal"
