@@ -43,3 +43,7 @@ No linter or e2e runner is configured. Tests use Karma/Jasmine; if Chrome isn't 
 Translation happens at build time with `@angular/localize`: English is the source locale and Macedonian (`mk`) the only target. Mark template text with `i18n` and use `$localize` in TypeScript. After changing text, re-extract and add the matching `<trans-unit>` with a `<target>` to `src/assets/i18n/messages.mk.xlf` by hand. Missing translations only produce a build warning and fall back to English.
 
 The root `messages.xlf` is an outdated extract that the build does not use; running `extract-i18n` without `--output-path` overwrites that one.
+
+## Session notes
+
+`.claude/sessions/` holds one file per working session, named `YYYY-MM-DD-topic.md`, with the sections Done, Decisions, State at the end, and Open. Read the latest one for unfinished work. At the end of a session that changed the repo, add a new file; never include credentials or patient data.
