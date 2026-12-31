@@ -20,7 +20,7 @@ No linter or e2e runner is configured. Tests use Karma/Jasmine; if Chrome isn't 
 
 ### Known test failures
 
-6 of 27 tests fail: the `AppComponent` (3), `CardComponent`, `NavigationComponent` and `ProvidersComponent` specs. These are unmodified CLI scaffolds: most lack an `ActivatedRoute` provider, and some render before their inputs exist. The appointment, profile, schedule and auth guard specs are real tests; follow their style.
+5 of 32 tests fail: the `AppComponent` (3), `CardComponent` and `ProvidersComponent` specs. These are unmodified CLI scaffolds that lack an `ActivatedRoute` provider or required inputs. The home, navigation, appointment, profile, schedule and auth guard specs are real tests; follow their style.
 
 ## Architecture
 
@@ -38,9 +38,17 @@ No linter or e2e runner is configured. Tests use Karma/Jasmine; if Chrome isn't 
 
 **Scheduling:** the server decides which slots are free and whether an appointment can still be cancelled online (`cancellable`). Slot times arrive as clinic time with an offset (`2027-01-11T09:00:00+01:00`). Display them by slicing the string and send `fromDateTime` back unchanged; converting through `Date` would shift them to the browser's time zone.
 
+## Styling
+
+Design tokens (colours such as `navy`, `brand` and `mist`, corner sizes, the self-hosted Onest font) live in `tailwind.config.js`. Shared classes (`panel`, `page-title`, `page-lead`, `btn-primary`, `btn-secondary`, `field`, `field-label`, `field-error`) live in `src/styles.css`; use them before adding new ones. Put `on-navy` on dark areas so focus outlines turn white.
+
+Form messages show only once a field is `touched` (on home, also after submitting).
+
+Angular removes whitespace-only text between tags, so `<span>Date:</span> <span>…</span>` renders glued together. Write `&ngsp;` where a space is needed.
+
 ## i18n
 
-Translation happens at build time with `@angular/localize`: English is the source locale and Macedonian (`mk`) the only target. Mark template text with `i18n` and use `$localize` in TypeScript. After changing text, re-extract and add the matching `<trans-unit>` with a `<target>` to `src/assets/i18n/messages.mk.xlf` by hand. Missing translations only produce a build warning and fall back to English.
+Translation happens at build time with `@angular/localize`: English is the source locale and Macedonian (`mk`) the only target. Mark template text with `i18n` (attributes with `i18n-title` and so on) and use `$localize` only in TypeScript; in a template it is shown to users as plain text. Translation IDs depend on whitespace, so re-indenting a text can change its ID (a closing tag at column 0 does). After changing text, re-extract and add the matching `<trans-unit>` with a `<target>` to `src/assets/i18n/messages.mk.xlf` by hand. Missing translations only produce a build warning and fall back to English.
 
 The root `messages.xlf` is an outdated extract that the build does not use; running `extract-i18n` without `--output-path` overwrites that one.
 
