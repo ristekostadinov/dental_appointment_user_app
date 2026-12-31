@@ -1,3 +1,45 @@
+@import '@fontsource-variable/onest';
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  :focus-visible {
+    @apply outline outline-[3px] outline-offset-2 outline-navy;
+  }
+
+  .on-navy :focus-visible {
+    @apply outline-white;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-panel bg-white p-5 md:p-7;
+  }
+
+  .page-title {
+    @apply text-[28px] font-bold leading-tight tracking-[-0.01em] text-navy md:text-[32px];
+  }
+
+  .page-lead {
+    @apply mt-2 text-base text-soft;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-button bg-brand px-6 font-semibold text-white transition-colors enabled:hover:bg-brand-dark disabled:opacity-50;
+  }
+
+  .btn-secondary {
+    @apply inline-flex min-h-[48px] items-center justify-center rounded-button border-[1.5px] border-edge bg-white px-5 font-semibold text-navy transition-colors hover:bg-mist-hover;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-sm font-semibold text-navy;
+  }
+
+  .field {
+    @apply min-h-[50px] w-full rounded-control border-[1.5px] border-field bg-white px-3.5 text-base text-navy;
+  }
+}
