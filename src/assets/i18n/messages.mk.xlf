@@ -450,14 +450,6 @@
           <context context-type="linenumber">43,44</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="5101724352345329993" datatype="html">
-        <source>Free slots for</source>
-        <target>Слободни термини за</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/schedule-appointment/schedule-appointment.component.html</context>
-          <context context-type="linenumber">46</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="4450926719640063191" datatype="html">
         <source>Book Selected Time Slot</source>
         <target>Закажи го избраниот термин</target>
@@ -514,14 +506,6 @@
           <context context-type="linenumber">37</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="4582057113229789648" datatype="html">
-        <source> Dental Service Appointment</source>
-        <target> Термин за дентална услуга</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">10</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="2821179408673282599" datatype="html">
         <source>Home</source>
         <target>Почетна</target>
@@ -534,30 +518,6 @@
           <context context-type="linenumber">88</context>
         </context-group>
       </trans-unit>
-      <trans-unit id="2127032578120864096" datatype="html">
-        <source>My Profile</source>
-        <target>Мој профил</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">33,34</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">96,97</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="7504940227782988572" datatype="html">
-        <source> Logout </source>
-        <target> Одјави се </target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">40</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">103,104</context>
-        </context-group>
-      </trans-unit>
       <trans-unit id="3301086086650990787" datatype="html">
         <source>Register</source>
         <target>Регистрирај се</target>
@@ -568,18 +528,6 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
           <context context-type="linenumber">109,110</context>
-        </context-group>
-      </trans-unit>
-      <trans-unit id="2454050363478003966" datatype="html">
-        <source>Login</source>
-        <target>Најава</target>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">50,51</context>
-        </context-group>
-        <context-group purpose="location">
-          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
-          <context context-type="linenumber">113,114</context>
         </context-group>
       </trans-unit>
       <trans-unit id="2152931605776881166" datatype="html">
@@ -700,6 +648,114 @@
         <context-group purpose="location">
           <context context-type="sourcefile">src/app/components/profile/profile.component.html</context>
           <context context-type="linenumber">98</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="1912096201151865296" datatype="html">
+        <source>Book a dentist visit online, anywhere in Macedonia.</source>
+        <target>Закажете преглед на стоматолог онлајн, насекаде во Македонија.</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/footer/footer.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2102825898069375693" datatype="html">
+        <source>Menu</source>
+        <target>Мени</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">25</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">41</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2336550011721758066" datatype="html">
+        <source>Log in</source>
+        <target>Најави се</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/footer/footer.component.html</context>
+          <context context-type="linenumber">18,19</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">51,53</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2567848022226860300" datatype="html">
+        <source>© 2026 Dental Service Appointment</source>
+        <target>© 2026 Термин за дентална услуга</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/footer/footer.component.html</context>
+          <context context-type="linenumber">22,23</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="2909766999298580907" datatype="html">
+        <source>Dental Service Appointment</source>
+        <target>Термин за дентална услуга</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/brand/brand.component.html</context>
+          <context context-type="linenumber">10,11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="380229817370538016" datatype="html">
+        <source>Free slots for </source>
+        <target>Слободни термини за </target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/schedule-appointment/schedule-appointment.component.html</context>
+          <context context-type="linenumber">46</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="3815928829326879804" datatype="html">
+        <source>Main</source>
+        <target>Главна навигација</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">5</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="4636291172448223646" datatype="html">
+        <source>Footer</source>
+        <target>Навигација во подножјето</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/footer/footer.component.html</context>
+          <context context-type="linenumber">11</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="7507948636555938109" datatype="html">
+        <source>Log out</source>
+        <target>Одјави се</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/footer/footer.component.html</context>
+          <context context-type="linenumber">15,16</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">9,10</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">48,49</context>
+        </context-group>
+      </trans-unit>
+      <trans-unit id="8036254688984427111" datatype="html">
+        <source>My appointments</source>
+        <target>Мои термини</target>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/footer/footer.component.html</context>
+          <context context-type="linenumber">13,14</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">8,9</context>
+        </context-group>
+        <context-group purpose="location">
+          <context context-type="sourcefile">src/app/components/shared/navigation/navigation.component.html</context>
+          <context context-type="linenumber">47,48</context>
         </context-group>
       </trans-unit>
     </body>
