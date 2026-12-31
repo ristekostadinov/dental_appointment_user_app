@@ -155,19 +155,16 @@ export class ScheduleAppointmentComponent implements OnInit {
   confirmAppointment() {
     if (!this.selectedDate || !this.selectedSlot) return;
 
-    // 1. Get the local timezone offset (e.g., "+01:00")
-    const timezoneOffset = this.getTimezoneOffset();
+    // 1. Get the local timezone offset on the appointment date (e.g., "+01:00"),
+    // which can differ from today's offset because of daylight saving time
+    const fromDate = new Date(`${this.selectedDate}T${this.selectedSlot}:00`);
+    const timezoneOffset = this.getTimezoneOffset(fromDate);
 
     // 2. Combine selected date, time, and timezone for the start time
     // Example: "2025-11-08T09:00:00+01:00"
     const fromZonedString = `${this.selectedDate}T${this.selectedSlot}:00${timezoneOffset}`;
 
     // 3. Calculate the end time (30 minutes later)
-    const [hours, minutes] = this.selectedSlot.split(':').map(Number);
-    const fromDate = new Date(this.selectedDate);
-    // Set the hours/minutes based on local time
-    fromDate.setHours(hours, minutes, 0, 0);
-
     // Use a fixed 30 minutes duration
     const DURATION_MS = 30 * 60 * 1000;
     const toDate = new Date(fromDate.getTime() + DURATION_MS);
@@ -205,8 +202,7 @@ export class ScheduleAppointmentComponent implements OnInit {
     });
   }
 
-  private getTimezoneOffset(): string {
-    const date = new Date();
+  private getTimezoneOffset(date: Date): string {
     const offset = date.getTimezoneOffset(); // returns minutes difference from UTC
     const sign = offset < 0 ? '+' : '-';
     const absOffset = Math.abs(offset);
