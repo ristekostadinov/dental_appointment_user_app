@@ -5,7 +5,7 @@
 </header>
 
 <div class="mt-6 grid items-start gap-12 lg:grid-cols-2">
-  <form [formGroup]="homePageForm" (ngSubmit)="onSubmit()" class="panel space-y-5">
+  <form [formGroup]="homePageForm" #form="ngForm" (ngSubmit)="onSubmit()" class="panel space-y-5">
     <div>
       <label for="location" class="field-label" i18n>Location</label>
       <select required formControlName="location" id="location" class="field">
@@ -14,7 +14,7 @@
           <option value="{{location.id}}">{{location.name}}</option>
         }
       </select>
-      @if(location?.hasError('required')) {
+      @if(location?.hasError('required') && (location?.touched || form.submitted)) {
         <div class="field-error" i18n>Location is required.</div>
       }
     </div>
@@ -26,7 +26,7 @@
           <option value="{{category.id}}">{{category.name}}</option>
         }
       </select>
-      @if(category?.hasError('required')) {
+      @if(category?.hasError('required') && (category?.touched || form.submitted)) {
         <div class="field-error" i18n>Category is required.</div>
       }
     </div>
