@@ -1,6 +1,6 @@
 # Redesign the patient app (UI only)
 
-**Status:** in progress on `ui-redesign`. Steps 1, 2, 3 and 8 (My appointments) are done; next is step 4 (services).
+**Status:** in progress on `ui-redesign`. Steps 1 to 5 and 8 (My appointments) are done; next is step 6 (schedule).
 **Mockups:** `../screenshots/user_frontend_mockup/`, next to this repo (HTML and PNG for each screen). They are not in git.
 
 **Goal:** give every existing page the look of `user_frontend_mockup`, on phone and desktop. Pages keep their current text, steps, URLs and behaviour. Only the header and footer take the mockup's text.
@@ -24,6 +24,7 @@
 
 ## Small exceptions to "no new behaviour"
 - **Phone menu:** the current menu button doesn't open anything, so phone users can't reach Login. The new header needs it to work.
+- **Required-field messages:** they show only after a field is skipped or the form is submitted, not on page load. Done on home; login and register get the same in step 7.
 - **Footer links:** they do nothing today. The mockup's links need to work and to know whether someone is logged in.
 
 ## Fix: `$localize` showing in the login error
