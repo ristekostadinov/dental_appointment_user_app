@@ -1,6 +1,6 @@
 # Redesign the patient app (UI only)
 
-**Status:** in progress on `ui-redesign`. Steps 1, 2 and 8 (My appointments) are done; next is step 3 (home).
+**Status:** in progress on `ui-redesign`. Steps 1, 2, 3 and 8 (My appointments) are done; next is step 4 (services).
 **Mockups:** `../screenshots/user_frontend_mockup/`, next to this repo (HTML and PNG for each screen). They are not in git.
 
 **Goal:** give every existing page the look of `user_frontend_mockup`, on phone and desktop. Pages keep their current text, steps, URLs and behaviour. Only the header and footer take the mockup's text.

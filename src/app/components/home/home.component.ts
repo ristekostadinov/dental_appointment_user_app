@@ -7,12 +7,14 @@ import { Router } from '@angular/router';
 import { forkJoin } from 'rxjs';
 import { LocationService } from '../../services/location.service';
 import { CategoryService } from '../../services/category.service';
+import { MacedoniaMapComponent } from '../shared/macedonia-map/macedonia-map.component';
 
 @Component({
     selector: 'app-home',
     imports: [
         FormsModule,
         ReactiveFormsModule,
+        MacedoniaMapComponent,
     ],
     templateUrl: './home.component.html',
     changeDetection: ChangeDetectionStrategy.Eager,
