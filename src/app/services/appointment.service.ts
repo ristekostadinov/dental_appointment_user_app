@@ -1,10 +1,6 @@
-import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { HttpClient } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import {
-  AppointmentBookedByPatient,
-  AppointmentDTO,
-  AppointmentRequest,
-} from '../domains/Appointment';
+import { ConsultationRequest, FreeSlot, OwnAppointment } from '../domains/Appointment';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -12,36 +8,25 @@ import { Observable } from 'rxjs';
 })
 export class AppointmentService {
   url = 'http://localhost:8080/api/public/';
-  urlPrivate = 'http://localhost:8080/api/appointments/';
+  urlPrivate = 'http://localhost:8080/api/my-appointments';
 
   constructor(private httpClient: HttpClient) {}
 
-  fetchBookedSlots(
-    date: string,
-    providerId: number
-  ): Observable<AppointmentDTO[]> {
-    return this.httpClient.get<AppointmentDTO[]>(
-      `${this.url}appointments/booked-slots?date=${date}&resourceId=${providerId}`
+  fetchFreeSlots(date: string, providerId: number): Observable<FreeSlot[]> {
+    return this.httpClient.get<FreeSlot[]>(
+      `${this.url}resources/${providerId}/free-slots?date=${date}`
     );
   }
 
-  createAppointment(appointment: AppointmentRequest) {
-    return this.httpClient.post<AppointmentDTO>(
-      `${this.urlPrivate}create`,
-      appointment,
-      { headers: new HttpHeaders({ 'Content-Type': 'application/json' }) }
-    );
+  bookConsultation(request: ConsultationRequest): Observable<OwnAppointment> {
+    return this.httpClient.post<OwnAppointment>(this.urlPrivate, request);
   }
 
-  fetchPatientBookedAppointments(
-    email: string
-  ): Observable<AppointmentBookedByPatient[]> {
-    return this.httpClient.get<AppointmentBookedByPatient[]>(
-      `${this.urlPrivate}all/${email}`
-    );
+  fetchOwnAppointments(): Observable<OwnAppointment[]> {
+    return this.httpClient.get<OwnAppointment[]>(this.urlPrivate);
   }
 
-  cancelAppointment(id: number): Observable<any> {
-    return this.httpClient.put<any>(`${this.urlPrivate}${id}/cancel`, null);
+  cancelAppointment(id: number): Observable<OwnAppointment> {
+    return this.httpClient.put<OwnAppointment>(`${this.urlPrivate}/${id}/cancel`, null);
   }
 }

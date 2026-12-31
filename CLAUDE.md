@@ -20,8 +20,7 @@ No linter or e2e runner is configured. Tests use Karma/Jasmine; if Chrome isn't 
 
 ### Known test failures
 
-- `ng test` currently fails to compile, even with `--include`, because `auth.guard.spec.ts` imports a functional `authGuard` while `auth.guard.ts` exports the class `AuthGuard`.
-- With that spec excluded, 7 of the other 19 tests fail. Most specs are unmodified CLI scaffolds: some lack an `ActivatedRoute` provider, and some render before their data or inputs exist.
+6 of 27 tests fail: the `AppComponent` (3), `CardComponent`, `NavigationComponent` and `ProvidersComponent` specs. These are unmodified CLI scaffolds: most lack an `ActivatedRoute` provider, and some render before their inputs exist. The appointment, profile, schedule and auth guard specs are real tests; follow their style.
 
 ## Architecture
 
@@ -33,11 +32,11 @@ No linter or e2e runner is configured. Tests use Karma/Jasmine; if Chrome isn't 
 
 **Terminology:** the UI's "provider" is the backend's "resource" (`/resources/:id`, `resourceId`, `resourceName`). The service for dental services is the class `DentalServiceManager`; `DentalService` is the domain interface.
 
-**API:** base URLs are hardcoded in each service; there are no environment files. `/api/public/**` is unauthenticated, `/api/appointments/**` needs a token, and sign-in/sign-up are under `/api/v1/auth/`.
+**API:** base URLs are hardcoded in each service; there are no environment files. `/api/public/**` is unauthenticated, `/api/my-appointments` needs a token and identifies the patient from it, so requests never include the patient, and sign-in/sign-up are under `/api/v1/auth/`.
 
-**Auth:** the sign-in response, including `token`, is stored as JSON in localStorage under `authenticatedPatient`. `AuthService` exposes it as the `currentUser` observable, and `authInterceptor` reads localStorage directly to add the Bearer header, skipping `/api/public/` URLs. `AuthGuard` is not attached to any route, and it checks a different localStorage key (`currentUser`), so it would reject logged-in users if wired up as is.
+**Auth:** the sign-in response, including `token`, is stored as JSON in localStorage under `authenticatedPatient`. `AuthService` exposes it as the `currentUser` observable, and `authInterceptor` reads localStorage directly to add the Bearer header, skipping `/api/public/` URLs. `AuthGuard` protects `/profile` using the same key and redirects to `/login` with a `returnUrl` query param, which the login page currently ignores.
 
-**Scheduling:** `ScheduleAppointmentComponent` holds a hardcoded list of 30-minute slots and disables those that are past or overlap the booked slots fetched for the chosen date. Appointment times are sent as local time with an explicit UTC offset (`2025-11-08T09:00:00+01:00`).
+**Scheduling:** the server decides which slots are free and whether an appointment can still be cancelled online (`cancellable`). Slot times arrive as clinic time with an offset (`2027-01-11T09:00:00+01:00`). Display them by slicing the string and send `fromDateTime` back unchanged; converting through `Date` would shift them to the browser's time zone.
 
 ## i18n
 

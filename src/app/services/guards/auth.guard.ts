@@ -17,13 +17,13 @@ export class AuthGuard implements CanActivate {
     route: ActivatedRouteSnapshot,
     state: RouterStateSnapshot
   ): boolean | UrlTree {
-    const storedUser = localStorage.getItem('currentUser');
+    const storedUser = localStorage.getItem('authenticatedPatient');
     if (storedUser) {
       try {
         const user = JSON.parse(storedUser);
         if (user?.token) return true;
       } catch (e) {
-        console.error('Invalid currentUser data', e);
+        console.error('Invalid authenticatedPatient data', e);
       }
     }
 

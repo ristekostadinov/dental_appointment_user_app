@@ -4,7 +4,7 @@
     <p class="text-sm text-gray-500" i18n>All appointments booked by you</p>
   </div>
 
-  @if(!bookedAppointments || bookedAppointments.length === 0) {
+  @if(appointments.length === 0) {
   <div class="py-12 flex items-center justify-center">
     <div
       class="text-center bg-yellow-50 border border-yellow-200 text-yellow-700 px-6 py-5 rounded-lg shadow-sm"
@@ -30,7 +30,7 @@
   </div>
   } @else {
   <div class="space-y-4">
-    @for(appointment of bookedAppointments; track appointment.id) {
+    @for(appointment of appointments; track appointment.id) {
     <div
       class="bg-gradient-to-br from-white to-blue-50 rounded-xl shadow p-4 flex items-start justify-between gap-4"
     >
@@ -68,6 +68,7 @@
       </div>
 
       <div class="flex flex-col items-end gap-2">
+        @if (appointment.cancellable) {
         <button
           (click)="cancelAppointment(appointment.id)"
           class="px-3 py-1 bg-red-600 text-white rounded text-sm hover:bg-red-700"
@@ -75,6 +76,9 @@
         >
           Cancel
         </button>
+        } @else if (isUpcoming(appointment)) {
+        <p class="text-sm text-gray-500 text-right" i18n>To cancel, please call the clinic.</p>
+        }
       </div>
     </div>
     }
@@ -84,7 +88,14 @@
 
 <app-modal
   [visible]="showSuccessfulModal"
-  title="$localize`Appointment Canceled`" i18n-title
-  message="$localize`Your appointment has been successfully canceled.`" i18n-message
+  title="Appointment cancelled" i18n-title
+  message="Your appointment has been cancelled." i18n-message
   (closed)="showSuccessfulModal = false"
+></app-modal>
+
+<app-modal
+  [visible]="showErrorModal"
+  title="Something went wrong" i18n-title
+  [message]="errorMessage"
+  (closed)="showErrorModal = false"
 ></app-modal>
